@@ -49,6 +49,47 @@ router.get('/', eventoController.getAlleventoHandler);
 
 /**
  * @swagger
+ * /event/{eventoId}/apuntados/{usuarioId}:
+ *   post:
+ *     summary: Apunta un usuario a un evento
+ *     tags: [Eventos]
+ *     parameters:
+ *       - in: path
+ *         name: eventoId
+ *         required: true
+ *         schema: { type: string }
+ *       - in: path
+ *         name: usuarioId
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       200: { description: Evento actualizado }
+ */
+router.post('/:eventoId/apuntados/:usuarioId', eventoController.addApuntadoHandler);
+
+/**
+ * @swagger
+ * /event/{eventoId}/apuntados/{usuarioId}:
+ *   delete:
+ *     summary: Desapunta un usuario de un evento
+ *     tags: [Eventos]
+ *     parameters:
+ *       - in: path
+ *         name: eventoId
+ *         required: true
+ *         schema: { type: string }
+ *       - in: path
+ *         name: usuarioId
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       200:
+ *         description: Evento actualizado sin el usuario indicado
+ */
+router.delete('/:eventoId/apuntados/:usuarioId', eventoController.removeApuntadoHandler);
+
+/**
+ * @swagger
  * /event/{id}:
  *   get:
  *     summary: Obtiene un evento por ID

@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import {
   createEvento,
   getAllEventos,
+  addApuntadoToEvento, 
+  removeApuntadoFromEvento,
   getEventoById,
   updateEvento,
   deleteEvento
@@ -22,6 +24,28 @@ export const getAlleventoHandler = async (_req: Request, res: Response) => {
     res.json(data);
   } catch (error: any) {
     res.status(500).json({ message: error.message });
+  }
+};
+
+export const addApuntadoHandler = async (req: Request, res: Response) => {
+  try {
+    const { eventoId, usuarioId } = req.params;
+    const updated = await addApuntadoToEvento(eventoId, usuarioId);
+    return res.status(200).json(updated);
+  } catch (error: any) {
+    const status = error.status || 500;
+    return res.status(status).json({ message: error.message || 'Error añadiendo apuntado' });
+  }
+};
+
+export const removeApuntadoHandler = async (req: Request, res: Response) => {
+  try {
+    const { eventoId, usuarioId } = req.params;
+    const updated = await removeApuntadoFromEvento(eventoId, usuarioId);
+    return res.status(200).json(updated);
+  } catch (error: any) {
+    const status = error.status || 500;
+    return res.status(status).json({ message: error.message || 'Error quitando apuntado' });
   }
 };
 
